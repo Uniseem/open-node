@@ -1,8 +1,16 @@
 {
 	admin off
+	auto_https disable_redirects
 }
 
 {$OPEN_NODE_PUBLIC_HOSTNAME} {
+	tls {
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+			disable_http_challenge
+		}
+	}
+
 	encode zstd gzip
 
 	header {
